@@ -1,0 +1,168 @@
+/* === Global Styles & Variables === */
+:root {
+  --font-family-arabic: 'Tajawal', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  
+  /* Colors */
+  --color-text-primary: #212529;
+  --color-text-secondary: #6c757d;
+  --color-border-light: #e9ecef;
+  --color-border-dark: #555;
+  --color-bg-white: #ffffff;
+  --color-bg-light: #f8f9fa;
+  
+  /* Tag Colors */
+  --color-tag-text: #00796b; /* Green text */
+  --color-tag-border: #b2dfdb; /* Light green border */
+  --color-tag-bg: #e0f2f1;     /* Very light green background */
+  
+  /* Icon Colors */
+  --color-icon-fg: #00897b;   /* Green icon */
+  --color-icon-bg: #e0f2f1;   /* Light green background */
+  
+  /* Card Styling */
+  --card-border-radius: 12px;
+  --card-padding: 24px;
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+body {
+  font-family: var(--font-family-arabic);
+  background-color: var(--color-bg-light);
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* === Service Card === */
+.service-card {
+  background-color: var(--color-bg-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-shadow);
+  max-width: 420px;
+  width: 100%;
+  overflow: hidden; /* Ensures border-radius clips content */
+  
+  /* Use flex-column to stack header, body, and footer */
+  display: flex;
+  flex-direction: column;
+}
+
+/* === Card Header (Icon) === */
+.card-header {
+  padding: var(--card-padding) var(--card-padding) 0;
+  display: flex;
+  /* In RTL, 'justify-content: flex-end' pushes items to the LEFT.
+    This correctly places the icon in the top-left corner.
+  */
+  justify-content: flex-end;
+}
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--color-icon-bg);
+  color: var(--color-icon-fg);
+  
+  /* Center the SVG icon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === Card Body (Text & Tags) === */
+.card-body {
+  padding: 16px var(--card-padding);
+  /* The "auto" here allows the body to fill remaining space if needed */
+  flex: 1 1 auto;
+}
+
+.card-title {
+  font-size: 1.25rem; /* ~20px */
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-top: 0;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.card-description {
+  font-size: 0.9rem; /* ~14.5px */
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  /* In RTL, 'justify-content: flex-start' aligns items to the RIGHT.
+  */
+  justify-content: flex-start;
+}
+
+.tag {
+  font-size: 0.75rem; /* 12px */
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  color: var(--color-tag-text);
+  border: 1px solid var(--color-tag-border);
+  background-color: var(--color-tag-bg);
+}
+
+/* === Card Footer (Buttons) === */
+.card-footer {
+  display: flex;
+  flex-wrap: wrap; /* Allow buttons to wrap on small screens */
+  gap: 12px;
+  padding: 0 var(--card-padding) var(--card-padding);
+  
+  /* This creates space between the buttons. 
+    The 'dir="rtl"' on the parent article handles the order.
+  */
+  justify-content: space-between;
+}
+
+.btn {
+  font-family: var(--font-family-arabic);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  
+  /* Allow buttons to grow and fill the space */
+  flex-grow: 1;
+  flex-basis: 150px; /* Minimum width before wrapping */
+  text-align: center;
+}
+
+.btn-primary {
+  /* "white background, dark text, and a dark border" */
+  background-color: var(--color-bg-white);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-dark);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-bg-light);
+  border-color: var(--color-text-primary);
+}
+
+.btn-secondary {
+  /* "light-gray/off-white background, dark text" */
+  background-color: var(--color-bg-light);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-light);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-border-light);
+}
